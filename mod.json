@@ -1,0 +1,14 @@
+{
+  "geode": "4.0.0",
+  "gd": {
+    "win": "2.2074",
+    "android": "2.2074",
+    "mac": "2.2074",
+    "ios": "2.2074"
+  },
+  "version": "v1.0.0",
+  "id": "user.deepseek-decorator",
+  "name": "DeepSeek Decorator",
+  "developer": "user",
+  "description": "Select objects in the editor, describe the decoration, DeepSeek builds it."
+}

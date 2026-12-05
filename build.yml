@@ -1,0 +1,33 @@
+name: Build Geode Mod
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [Android64, Android32]
+    name: ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put flat files into folders
+        shell: bash
+        run: |
+          for f in *__*; do
+            dest="${f//__//}"
+            mkdir -p "$(dirname "$dest")"
+            mv "$f" "$dest"
+          done
+          find . -path ./.git -prune -o -type f -print
+      - name: Build the mod (Geode 4.x for GD 2.2074)
+        uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          sdk: v4.10.2
+          target: ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeepSeekDecorator-${{ matrix.target }}
+          path: ${{ steps.build.outputs.build-output }}
